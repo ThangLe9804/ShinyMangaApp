@@ -17,7 +17,7 @@ Aligned with:
 - Product delivery order §1: `docs/mvp-product-scope.md`
 - Architecture: `docs/decisions/ADR-001-ios-architecture.md`
 - Visual rules: `docs/ui-contract.md`
-- MangaDex API: [Swagger](https://api.mangadex.org/docs/swagger.html)
+- MangaDex API: [Swagger UI](https://api.mangadex.org/docs/swagger.html); OpenAPI (`api.yaml`): https://api.mangadex.org/docs/static/api.yaml
 - MangaDex client policy (source of truth): `docs/decisions/ADR-001-ios-architecture.md` §9
 - MangaDex limits (upstream): [Limitations and Requirements](https://api.mangadex.org/docs/2-limitations/)
 - Acceptable use (upstream): [MangaDex API docs](https://api.mangadex.org/docs/)

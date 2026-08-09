@@ -1,6 +1,6 @@
 # ShinyMangaApp
 
-Solo iOS manga reader (MangaDex). Learning-focused SwiftUI MVP.
+iOS manga reader (MangaDex). Learning-focused SwiftUI MVP.
 
 ## Role
 
@@ -78,13 +78,14 @@ If SwiftData is configured to use CloudKit:
 - State: `@Observable` view models; manual composition at app/feature root (no Swinject for MVP features).
 - Networking: Alamofire behind `NetworkServiceProtocol`; typed endpoint enums; map MangaDex JSON to domain models in repositories — views never decode raw DTOs.
 - Persistence: SwiftData for local library and reading progress when that work lands; not required for early discovery screens.
-- Manga Detail is one title page (metadata + future chapter list on the same screen). Do not introduce a separate Chapters route.
 - Prefer native SwiftUI controls (`.searchable`, `List`, `AsyncImage`, `ContentUnavailableView`, `.redacted`) before custom chrome.
 
 ## MangaDex / networking
 
 - Default API host: `https://api.mangadex.org` only. Do not default to `api.mangadex.dev`.
 - Full client policy (User-Agent, rate limits, collection `limit` / `offset` caps, 429 handling, acceptable use) lives in `docs/decisions/ADR-001-ios-architecture.md` §9 — do not fork that policy in feature docs or code comments.
+- OpenAPI source of truth for endpoint params and request/response DTO shapes: `https://api.mangadex.org/docs/static/api.yaml`. Prefer fetching this YAML when verifying schemas (e.g. `GET /manga`, `GET /manga/{id}`).
+- Swagger UI for humans: `https://api.mangadex.org/docs/swagger.html`. That page is a JS shell only — do not treat its HTML as the schema body.
 - Ask before: authenticated MangaDex endpoints, changing content-rating defaults, introducing an image/API proxy, or raising the deployment target.
 
 ## UI
@@ -139,6 +140,7 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 ## Doc pointers
 
 - Architecture / MangaDex policy: `docs/decisions/ADR-001-ios-architecture.md`
+- MangaDex OpenAPI (`api.yaml`): https://api.mangadex.org/docs/static/api.yaml
 - UI contract: `docs/ui-contract.md`
 - Product scope: `docs/mvp-product-scope.md`
 - Feature specs: `docs/specs/`
@@ -147,3 +149,5 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 ## Learned User Preferences
 
 ## Learned Workspace Facts
+
+- MangaDex machine-readable OpenAPI is at `https://api.mangadex.org/docs/static/api.yaml`; `swagger.html` is UI-only and does not embed schema definitions.
