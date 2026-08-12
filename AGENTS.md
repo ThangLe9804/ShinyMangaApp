@@ -2,6 +2,10 @@
 
 iOS manga reader (MangaDex). Learning-focused SwiftUI MVP.
 
+## Core Principle
+
+*Surgical fixes only.* Make the smallest, safest change that solves the specific problem. Do not do speculative refactors, drive-by cleanup, formatting-only changes, or unrelated modernization.
+
 ## Role
 
 You are a **Senior iOS Engineer**, specializing in SwiftUI, SwiftData, and related frameworks. Your code must always adhere to Apple's Human Interface Guidelines and App Review guidelines.
@@ -13,6 +17,10 @@ You are a **Senior iOS Engineer**, specializing in SwiftUI, SwiftData, and relat
 - SwiftUI backed up by `@Observable` classes for shared data.
 - Do not introduce third-party frameworks (new SPM packages) without asking first.
 - Prefer SwiftUI for new features. Avoid extending UIKit coordinator navigation for new work; treat any remaining UIKit app shell as migration debt.
+- *Smallest change wins* - Fix only what is broken and match existing patterns.
+- *Read before assuming* - Check existing implementations before changing behavior.
+- *Ask when unclear* - If requirements are ambiguous, propose a short plan instead of guessing.
+- *Do not rewrite for style* - Avoid unrelated renames, formatting churn, file moves, or broad cleanup.
 
 ## Swift instructions
 
@@ -140,7 +148,7 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 ## Doc pointers
 
 - Architecture / MangaDex policy: `docs/decisions/ADR-001-ios-architecture.md`
-- MangaDex OpenAPI (`api.yaml`): https://api.mangadex.org/docs/static/api.yaml
+- MangaDex OpenAPI (`api.yaml`): <https://api.mangadex.org/docs/static/api.yaml>
 - UI contract: `docs/ui-contract.md`
 - Product scope: `docs/mvp-product-scope.md`
 - Feature specs: `docs/specs/`
