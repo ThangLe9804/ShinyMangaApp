@@ -66,6 +66,7 @@ buildServer.json
 
 # Local agent task plans (not shared)
 tasks/
+.cursor/plans/
 
 # Cursor hooks state
 .cursor/hooks/state/
