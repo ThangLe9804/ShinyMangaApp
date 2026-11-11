@@ -21,6 +21,7 @@ You are a **Senior iOS Engineer**, specializing in SwiftUI, SwiftData, and relat
 - *Read before assuming* - Check existing implementations before changing behavior.
 - *Ask when unclear* - If requirements are ambiguous, propose a short plan instead of guessing.
 - *Do not rewrite for style* - Avoid unrelated renames, formatting churn, file moves, or broad cleanup.
+- If using MobileBuildMCP, use the installed MobileBuildMCP skill before calling MobileBuildMCP tools.
 
 ## Swift instructions
 
@@ -156,6 +157,15 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 
 ## Learned User Preferences
 
+- Prefer small, atomic commits per completed task (or one logical chunk); only commit when explicitly asked.
+- Keep agent planning files local-only (`tasks/`, `.cursor/plans/`); never commit them.
+- Prefer high-value documentation comments on shared core APIs; do not mention task numbers or backlog items in source comments.
+- Prefer Xcode MCP for build/test when it is connected; otherwise use the documented `xcodebuild` command.
+
 ## Learned Workspace Facts
 
 - MangaDex machine-readable OpenAPI is at `https://api.mangadex.org/docs/static/api.yaml`; `swagger.html` is UI-only and does not embed schema definitions.
+- Live MangaDex list/entity JSON uses `data` with `limit` / `offset` / `total` (not the older OpenAPI `results` list field); prefer live payloads or current `api.yaml` when DTO shapes drift.
+- Cover art URLs use `https://uploads.mangadex.org/covers/{mangaId}/{fileName}`; list thumbnails append `.256.jpg` after the original filename (keep the extension, e.g. `foo.png.256.jpg`).
+- `tasks/` and `.cursor/plans/` are gitignored local planning files; durable product/architecture guidance stays under `docs/`.
+- Offline MangaDex decode/mapper fixtures live under `ShinyMangaAppTests/Fixtures/`.
