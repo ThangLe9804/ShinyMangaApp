@@ -190,12 +190,14 @@ Manga
   id: UUID
   title: String                 // localized
   description: String?          // localized
-  status: String?               // ongoing | completed | hiatus | cancelled
+  status: MangaStatus?          // ongoing | completed | hiatus | cancelled; missing/unknown → nil
   tags: [String]                // display names
   authors: [String]
   artists: [String]
   coverURL: URL?                // built from uploads host + manga id + filename
 ```
+
+Wire DTOs use OpenAPI-aligned enums for envelope `result` / `response`, resource/relationship `type`, and publication `status`. Unknown wire `status` strings decode to `nil` so one bad value does not drop the manga.
 
 Cover pattern (MangaDex uploads):
 
