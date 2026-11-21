@@ -10,7 +10,7 @@ struct Manga: Equatable, Identifiable, Sendable {
     let id: UUID
     let title: String
     let description: String?
-    let status: String?
+    let status: MangaStatus?
     let tags: [String]
     let authors: [String]
     let artists: [String]
