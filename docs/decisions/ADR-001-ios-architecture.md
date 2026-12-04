@@ -19,7 +19,7 @@ MVP outcome:
 Constraints from product scope:
 
 - iOS only
-- MangaDex as the only catalog/chapter source ([API docs](https://api.mangadex.org/docs/swagger.html), [limitations](https://api.mangadex.org/docs/2-limitations/))
+- MangaDex as the only catalog/chapter source ([Swagger UI](https://api.mangadex.org/docs/swagger.html), [OpenAPI `api.yaml`](https://api.mangadex.org/docs/static/api.yaml), [limitations](https://api.mangadex.org/docs/2-limitations/))
 - Online-first, anonymous (no MangaDex login in MVP)
 - Local library and reading progress
 - Prefer delivering a thin vertical slice (Search → Detail title page first) over completeness
@@ -140,7 +140,7 @@ Official docs:
 
 - [Limitations and Requirements](https://api.mangadex.org/docs/2-limitations/)
 - [Acceptable Usage Policy](https://api.mangadex.org/docs/)
-- [Swagger](https://api.mangadex.org/docs/swagger.html)
+- [Swagger UI](https://api.mangadex.org/docs/swagger.html) (browse); OpenAPI source of truth: [`api.yaml`](https://api.mangadex.org/docs/static/api.yaml)
 
 #### Required client behavior
 
@@ -264,7 +264,8 @@ Additional per-endpoint quotas exist (writes, auth, `GET /at-home/server/{id}`, 
 - Product scope: `docs/mvp-product-scope.md`
 - UI contract: `docs/ui-contract.md`
 - Slice 01: `docs/specs/01-search-to-manga-details.md`
-- MangaDex API: [https://api.mangadex.org/docs/swagger.html](https://api.mangadex.org/docs/swagger.html)
+- MangaDex API (Swagger UI): [https://api.mangadex.org/docs/swagger.html](https://api.mangadex.org/docs/swagger.html)
+- MangaDex OpenAPI (`api.yaml`): [https://api.mangadex.org/docs/static/api.yaml](https://api.mangadex.org/docs/static/api.yaml)
 - MangaDex limitations: [https://api.mangadex.org/docs/2-limitations/](https://api.mangadex.org/docs/2-limitations/)
 - MangaDex acceptable use: [https://api.mangadex.org/docs/](https://api.mangadex.org/docs/)
 - Existing draft: `AppDelegate.swift`, `MainCoordinator.swift`, `Services/Network/*`
