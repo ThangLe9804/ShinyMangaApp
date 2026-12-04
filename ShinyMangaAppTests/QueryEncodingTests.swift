@@ -14,7 +14,7 @@ struct QueryEncodingTests {
             limit: 20,
             offset: 0,
             title: "One Piece",
-            includes: ["cover_art"],
+            includes: [.coverArt],
             contentRating: [.safe, .suggestive],
             order: .init(relevance: .desc)
         )
@@ -34,7 +34,7 @@ struct QueryEncodingTests {
             MangaListQuery(
                 limit: 20,
                 title: "Naruto",
-                includes: ["cover_art"],
+                includes: [.coverArt],
                 contentRating: [.safe, .suggestive],
                 order: .init(relevance: .desc)
             )
@@ -55,6 +55,7 @@ struct QueryEncodingTests {
         let includes = items.filter { $0.name == "includes[]" }.compactMap(\.value).sorted()
 
         #expect(includes == ["artist", "author", "cover_art"])
+        #expect(items.contains { $0.name == "limit" } == false)
         #expect(url.path.hasSuffix("/manga/\(id.uuidString.lowercased())"))
     }
 

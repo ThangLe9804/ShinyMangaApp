@@ -38,7 +38,7 @@ enum MangaEndpoints: APIEndpoint {
         case .list(let query):
             return query
         case .detail:
-            return MangaListQuery(includes: ["cover_art", "author", "artist"])
+            return MangaListQuery(limit: nil, includes: [.coverArt, .author, .artist])
         }
     }
 }
@@ -48,7 +48,7 @@ struct MangaListQuery: Encodable, Sendable {
     var limit: Int? = 20
     var offset: Int?
     var title: String?
-    var includes: [String]?
+    var includes: [MangaInclude]?
     var contentRating: [ContentRating]?
     var order: Order?
     var authorOrArtist: UUID?

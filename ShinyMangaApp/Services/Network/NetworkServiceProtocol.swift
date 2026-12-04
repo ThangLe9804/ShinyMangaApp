@@ -8,7 +8,7 @@
 import Alamofire
 
 /// Performs typed HTTP requests against `APIEndpoint` values. Inject fakes in tests.
-protocol NetworkServiceProtocol {
+protocol NetworkServiceProtocol: Sendable {
     /// Decodes the response body as `T` for the given endpoint.
     func request<T: Decodable, E: APIEndpoint>(_ endpoint: E) async throws -> T
 }
