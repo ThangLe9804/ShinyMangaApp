@@ -4,13 +4,18 @@
 //
 //  Created by Thang Le on 22/4/25.
 //
+//  Legacy UIKit entry left unused after SwiftUI @main migration (Task 2).
+//  Coordinators may still compile; they are not the launch root.
+//
 
 import SwiftUI
 import UIKit
 
-@main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        #if DEBUG
+        Bundle(path: "/Applications/InjectionIII.app/Contents/Resources/iOSInjection.bundle")?.load()
+        #endif
         return true
     }
 }
