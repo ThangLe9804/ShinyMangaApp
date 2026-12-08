@@ -149,6 +149,7 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 ## Doc pointers
 
 - Architecture / MangaDex policy: `docs/decisions/ADR-001-ios-architecture.md`
+- Main branch policy: `docs/decisions/ADR-002-main-branch-policy.md`
 - MangaDex OpenAPI (`api.yaml`): <https://api.mangadex.org/docs/static/api.yaml>
 - UI contract: `docs/ui-contract.md`
 - Product scope: `docs/mvp-product-scope.md`
