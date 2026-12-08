@@ -20,7 +20,7 @@ Merge commits and squash merges are both allowed. Pick one when you merge. Rebas
 
 Auto-merge can be enabled on a pull request. It waits for a green `unit-tests` check and an up-to-date branch. It does not merge every pull request by itself. If the branch is behind `main`, use **Update branch** and wait for `unit-tests` on the new head.
 
-Admin bypass stays available for repository admins. GitHub will not enforce a narrower limit, because the bypass mode is `always`. One click skips every rule in the ruleset, including `unit-tests`, the pull-request requirement, and the force-push block. Use it only when a pull request cannot go green because the check itself is broken:
+Admin bypass stays available for repository admins. GitHub will not enforce a narrower limit, because the bypass mode is `always`. Using bypass on a merge skips the rules that apply to that merge, including `unit-tests` and the pull-request requirement. It does not remove the force-push block. Bypass mode `always` also lets an admin bypass that block on a later push, which is a separate action. Why the gate is set up this way is recorded in `docs/decisions/ADR-002-main-branch-policy.md`. Use it only when a pull request cannot go green because the check itself is broken:
 
 - `.github/workflows/ci.yml` is invalid, the Xcode path is wrong, or the `macos-26` label no longer exists, so the CI fix cannot pass `unit-tests` either
 - the job was renamed, and the ruleset waits on a check named `unit-tests` that nothing reports
