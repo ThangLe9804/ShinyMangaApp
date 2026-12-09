@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (amended 2026-08-02: MangaDex API client compliance; amended 2026-08-05: iOS 18 deployment floor, Detail screen IA)
+Accepted (amended 2026-08-02: MangaDex API client compliance; amended 2026-08-05: iOS 18 deployment floor, Detail screen IA; amended 2026-12-09: phone-owned library, pages still online until 1.1 downloads)
 
 ## Date
 
@@ -20,7 +20,7 @@ Constraints from product scope:
 
 - iOS only
 - MangaDex as the only catalog/chapter source ([Swagger UI](https://api.mangadex.org/docs/swagger.html), [OpenAPI `api.yaml`](https://api.mangadex.org/docs/static/api.yaml), [limitations](https://api.mangadex.org/docs/2-limitations/))
-- Online-first, anonymous (no MangaDex login in MVP)
+- Anonymous for the MVP (no MangaDex login). The phone owns the library and reading progress. Chapter pages load from MangaDex until version 1.1 downloads.
 - Local library and reading progress
 - Prefer delivering a thin vertical slice (Search → Detail title page first) over completeness
 
@@ -262,6 +262,7 @@ Additional per-endpoint quotas exist (writes, auth, `GET /at-home/server/{id}`, 
 ## References
 
 - Product scope: `docs/mvp-product-scope.md`
+- Intent: `docs/intent/manga-reader.md`
 - UI contract: `docs/ui-contract.md`
 - Slice 01: `docs/specs/01-search-to-manga-details.md`
 - MangaDex API (Swagger UI): [https://api.mangadex.org/docs/swagger.html](https://api.mangadex.org/docs/swagger.html)
