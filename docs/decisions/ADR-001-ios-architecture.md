@@ -24,7 +24,7 @@ Constraints from product scope:
 - Local library and reading progress
 - Prefer delivering a thin vertical slice (Search → Detail title page first) over completeness
 
-Current codebase draft:
+The draft below is the codebase when this decision was accepted on 2026-07-27. It is not a description of the current tree.
 
 - UIKit `AppDelegate` / `SceneDelegate` + coordinator pattern (`MainCoordinator`, tab coordinators)
 - SwiftUI screens are placeholders hosted in `UIHostingController`
@@ -45,7 +45,7 @@ We need a single architecture decision so slice-01 and later work do not mix com
 - Use `TabView` + `NavigationStack` for the root shell and in-tab navigation.
 - Prefer native SwiftUI APIs for learning: `.searchable`, `List`, `AsyncImage`, `ContentUnavailableView`, `.refreshable`.
 - Do not extend the UIKit coordinator pattern for new features.
-- Treat the existing `AppDelegate` / `SceneDelegate` / coordinator shell as draft scaffolding to replace when implementing the first real screens (or in a dedicated bootstrap task before slice-01).
+- The launch root is SwiftUI `ShinyMangaApp` / `RootTabView`. Leftover `AppDelegate`, `SceneDelegate`, and coordinator files are not the navigation model. Do not route new screens through them.
 
 Rationale: the primary learning goal is SwiftUI (navigation, state, lists, async UI). Keeping UIKit coordinators as the long-term navigation model splits attention and under-represents the skills most SwiftUI interview loops exercise.
 
@@ -253,9 +253,9 @@ Additional per-endpoint quotas exist (writes, auth, `GET /at-home/server/{id}`, 
 
 1. ~~Write `docs/ui-contract.md`~~ (done — keep UI notes pointing at this ADR for network policy).
 2. ~~Write `docs/specs/01-search-to-manga-details.md`~~ (done — apply §9; do not duplicate the full compliance table).
-3. Plan bootstrap task: SwiftUI app entry replacing coordinator shell (before or as part of slice 01).
+3. ~~Plan bootstrap task: SwiftUI app entry replacing coordinator shell~~ (done — `@main` is `ShinyMangaApp`, root UI is `RootTabView`).
 4. Optionally remove unused Swinject package when cleaning dependencies.
-5. Centralize `User-Agent`, pagination caps, and 429 handling in `Core/Networking` when implementing slice 01.
+5. ~~Centralize `User-Agent`, pagination caps, and 429 handling in `Core/Networking` when implementing slice 01.~~ (done — `User-Agent` from `APIConstants` via `APIEndpoints`, page caps in `PaginationGuard`, HTTP 429 mapped in `AlamofireNetworkService`).
 
 
 

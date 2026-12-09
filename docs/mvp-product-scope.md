@@ -10,7 +10,9 @@ Neko is useful as workflow inspiration, especially for its library, reading, dow
 
 Confirmed intent: `docs/intent/manga-reader.md`.
 
-## 1. Current Design Compared With Core Reader Workflows
+## 1. Design Audit Compared With Core Reader Workflows
+
+This section is the Figma audit from when the scope was written. It records what that draft showed and what it left out. It is not a status of the code. §3 through §9 are the commitments for the MVP.
 
 ### Discover Manga
 
@@ -109,17 +111,6 @@ Missing:
 - Cross-device state
 
 Account functionality should not block the MVP. Login and sync stay out of the MVP; see §5.
-
-### Current Implementation State
-
-The codebase is earlier than the Figma draft:
-
-- MangaDex is configured as the source in `APIConstants.swift`.
-- Manga list, detail, follow, and unfollow routes have been drafted.
-- The repository is unfinished and currently exposes only an unimplemented seasonal-manga operation.
-- Home, Search, and Library are placeholder screens.
-- No chapter-feed, image-server, reader, or progress implementation exists.
-- Code navigation currently says Home, Search, and About, while Figma implies Home, Favorites, and Explore.
 
 ## 2. Recommended Product Strategy
 

@@ -152,9 +152,16 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 - Main branch policy: `docs/decisions/ADR-002-main-branch-policy.md`
 - MangaDex OpenAPI (`api.yaml`): <https://api.mangadex.org/docs/static/api.yaml>
 - UI contract: `docs/ui-contract.md`
+- Product intent: `docs/intent/manga-reader.md`
 - Product scope: `docs/mvp-product-scope.md`
 - Feature specs: `docs/specs/`
 - Swift/SwiftUI sample guide (source for many rules above): `docs/sample-agents.md`
+
+`docs/intent/`, `docs/mvp-product-scope.md`, `docs/specs/`, `docs/ui-contract.md`, and `docs/decisions/` change only when the user asks for that doc edit or approves the specific wording.
+
+When a code change makes a sentence in one of those docs false, report the file, the stale sentence, and the replacement. Wait for approval before editing.
+
+Do not grow a file-by-file implementation inventory in those docs. Slice progress stays in the spec and the code.
 
 ## Learned User Preferences
 
