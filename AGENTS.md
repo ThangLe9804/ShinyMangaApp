@@ -156,8 +156,11 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 - Product scope: `docs/mvp-product-scope.md`
 - Feature specs: `docs/specs/`
 - Swift/SwiftUI sample guide (source for many rules above): `docs/sample-agents.md`
+- Quality bar: `CONSTRAINTS.md`
 
-`docs/intent/`, `docs/mvp-product-scope.md`, `docs/specs/`, `docs/ui-contract.md`, and `docs/decisions/` change only when the user asks for that doc edit or approves the specific wording.
+Read `CONSTRAINTS.md` before writing code. Do not weaken it to make a change pass.
+
+`CONSTRAINTS.md`, `docs/intent/`, `docs/mvp-product-scope.md`, `docs/specs/`, `docs/ui-contract.md`, and `docs/decisions/` change only when the user asks for that doc edit or approves the specific wording.
 
 When a code change makes a sentence in one of those docs false, report the file, the stale sentence, and the replacement. Wait for approval before editing.
 
