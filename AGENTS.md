@@ -2,6 +2,13 @@
 
 iOS manga reader (MangaDex). Learning-focused SwiftUI MVP.
 
+Before non-trivial technical work:
+
+1. Route via `.agents/skills/using-agent-skills/SKILL.md`.
+2. Read and follow the matching skill under `.agents/skills/<name>/SKILL.md`.
+3. Open the reference files that skill tells you to open.
+4. Prefer project skills over guessing; the user does not need to say "read skill" each time.
+
 ## Core Principle
 
 *Surgical fixes only.* Make the smallest, safest change that solves the specific problem. Do not do speculative refactors, drive-by cleanup, formatting-only changes, or unrelated modernization.
@@ -13,63 +20,16 @@ You are a **Senior iOS Engineer**, specializing in SwiftUI, SwiftData, and relat
 ## Core instructions
 
 - Target iOS 18.0 or later.
-- Prefer modern Swift concurrency. Always choose async/await APIs over closure-based variants whenever they exist.
-- SwiftUI backed up by `@Observable` classes for shared data.
+- Swift language mode is 5. Strict concurrency and default MainActor isolation are off.
 - Do not introduce third-party frameworks (new SPM packages) without asking first.
 - Prefer SwiftUI for new features. Avoid extending UIKit coordinator navigation for new work; treat any remaining UIKit app shell as migration debt.
+- In feature code, prefer `async`/`await` and do not add Grand Central Dispatch.
+- For scroll positioning, use `ScrollPosition` and `defaultScrollAnchor`. Do not add `ScrollViewReader`.
 - *Smallest change wins* - Fix only what is broken and match existing patterns.
 - *Read before assuming* - Check existing implementations before changing behavior.
 - *Ask when unclear* - If requirements are ambiguous, propose a short plan instead of guessing.
 - *Do not rewrite for style* - Avoid unrelated renames, formatting churn, file moves, or broad cleanup.
 - If using MobileBuildMCP, use the installed MobileBuildMCP skill before calling MobileBuildMCP tools.
-
-## Swift instructions
-
-- `@Observable` classes must be marked `@MainActor` unless the project has Main Actor default actor isolation. Flag any `@Observable` class missing this annotation.
-- All shared data should use `@Observable` classes with `@State` (for ownership) and `@Bindable` / `@Environment` (for passing).
-- Strongly prefer not to use `ObservableObject`, `@Published`, `@StateObject`, `@ObservedObject`, or `@EnvironmentObject` unless they are unavoidable, or if they exist in legacy/integration contexts when changing architecture would be complicated.
-- Assume strict Swift concurrency rules are being applied.
-- Prefer Swift-native alternatives to Foundation methods where they exist, such as using `replacing("hello", with: "world")` with strings rather than `replacingOccurrences(of: "hello", with: "world")`.
-- Prefer modern Foundation API, for example `URL.documentsDirectory` to find the app’s documents directory, and `appending(path:)` to append strings to a URL.
-- Never use C-style number formatting such as `Text(String(format: "%.2f", abs(myNumber)))`; always use `Text(abs(change), format: .number.precision(.fractionLength(2)))` instead.
-- Prefer static member lookup to struct instances where possible, such as `.circle` rather than `Circle()`, and `.borderedProminent` rather than `BorderedProminentButtonStyle()`.
-- Never use old-style Grand Central Dispatch concurrency such as `DispatchQueue.main.async()`. If behavior like this is needed, always use modern Swift concurrency.
-- Filtering text based on user-input must be done using `localizedStandardContains()` as opposed to `contains()`.
-- Avoid force unwraps and force `try` unless it is unrecoverable.
-- Never use legacy `Formatter` subclasses such as `DateFormatter`, `NumberFormatter`, or `MeasurementFormatter`. Always use the modern `FormatStyle` API instead. For example, to format a date, use `myDate.formatted(date: .abbreviated, time: .shortened)`. To parse a date from a string, use `Date(inputString, strategy: .iso8601)`. For numbers, use `myNumber.formatted(.number)` or custom format styles.
-
-## SwiftUI instructions
-
-- Always use `foregroundStyle()` instead of `foregroundColor()`.
-- Always use `clipShape(.rect(cornerRadius:))` instead of `cornerRadius()`.
-- Always use the `Tab` API instead of `tabItem()`.
-- Never use `ObservableObject`; always prefer `@Observable` classes instead.
-- Never use the `onChange()` modifier in its 1-parameter variant; either use the variant that accepts two parameters or accepts none.
-- Never use `onTapGesture()` unless you specifically need to know a tap’s location or the number of taps. All other usages should use `Button`.
-- Never use `Task.sleep(nanoseconds:)`; always use `Task.sleep(for:)` instead.
-- Never use `UIScreen.main.bounds` to read the size of the available space.
-- Do not break views up using computed properties; place them into new `View` structs instead.
-- Do not force specific font sizes; prefer using Dynamic Type instead.
-- Use the `navigationDestination(for:)` modifier to specify navigation, and always use `NavigationStack` instead of the old `NavigationView`.
-- If using an image for a button label, always specify text alongside like this: `Button("Tap me", systemImage: "plus", action: myButtonAction)`.
-- When rendering SwiftUI views, always prefer using `ImageRenderer` to `UIGraphicsImageRenderer`.
-- Don’t apply the `fontWeight()` modifier unless there is good reason. If you want to make some text bold, always use `bold()` instead of `fontWeight(.bold)`.
-- Do not use `GeometryReader` if a newer alternative would work as well, such as `containerRelativeFrame()` or `visualEffect()`.
-- When making a `ForEach` out of an `enumerated` sequence, do not convert it to an array first. So, prefer `ForEach(x.enumerated(), id: \.element.id)` instead of `ForEach(Array(x.enumerated()), id: \.element.id)`.
-- When hiding scroll view indicators, use the `.scrollIndicators(.hidden)` modifier rather than using `showsIndicators: false` in the scroll view initializer.
-- Use the newest ScrollView APIs for item scrolling and positioning (e.g. `ScrollPosition` and `defaultScrollAnchor`); avoid older scrollView APIs like ScrollViewReader.
-- Place view logic into view models or similar, so it can be tested.
-- Avoid `AnyView` unless it is absolutely required.
-- Avoid specifying hard-coded values for padding and stack spacing unless requested.
-- Avoid using UIKit colors in SwiftUI code.
-
-## SwiftData instructions
-
-If SwiftData is configured to use CloudKit:
-
-- Never use `@Attribute(.unique)`.
-- Model properties must always either have default values or be marked as optional.
-- All relationships must be marked optional.
 
 ## Project structure
 
@@ -155,7 +115,6 @@ If the Xcode MCP is configured, prefer its tools over generic alternatives when 
 - Product intent: `docs/intent/manga-reader.md`
 - Product scope: `docs/mvp-product-scope.md`
 - Feature specs: `docs/specs/`
-- Swift/SwiftUI sample guide (source for many rules above): `docs/sample-agents.md`
 - Quality bar: `CONSTRAINTS.md`
 
 Read `CONSTRAINTS.md` before writing code. Do not weaken it to make a change pass.
