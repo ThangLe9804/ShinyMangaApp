@@ -8,7 +8,11 @@ The MVP should prove one outcome:
 
 Neko is useful as workflow inspiration, especially for its library, reading, downloads, synchronization, recommendations, and tracking. It should not define the scope of this product. The priority is a reliable end-to-end reading experience, not feature parity.
 
-## 1. Current Design Compared With Core Reader Workflows
+Confirmed intent: `docs/intent/manga-reader.md`.
+
+## 1. Design Audit Compared With Core Reader Workflows
+
+This section is the Figma audit from when the scope was written. It records what that draft showed and what it left out. It is not a status of the code. §3 through §9 are the commitments for the MVP.
 
 ### Discover Manga
 
@@ -106,18 +110,7 @@ Missing:
 - MangaDex synchronization
 - Cross-device state
 
-Account functionality should not block the MVP.
-
-### Current Implementation State
-
-The codebase is earlier than the Figma draft:
-
-- MangaDex is configured as the source in `APIConstants.swift`.
-- Manga list, detail, follow, and unfollow routes have been drafted.
-- The repository is unfinished and currently exposes only an unimplemented seasonal-manga operation.
-- Home, Search, and Library are placeholder screens.
-- No chapter-feed, image-server, reader, or progress implementation exists.
-- Code navigation currently says Home, Search, and About, while Figma implies Home, Favorites, and Explore.
+Account functionality should not block the MVP. Login and sync stay out of the MVP; see §5.
 
 ## 2. Recommended Product Strategy
 
@@ -139,9 +132,9 @@ Why:
 - Avoids source adapters and inconsistent metadata
 - Keeps legal, networking, and maintenance scope manageable
 
-### Anonymous, Online-First Experience
+### Anonymous, Phone-Owned Library
 
-Do not require registration or MangaDex login.
+Do not require registration or MangaDex login. The phone owns the saved shelf and reading progress. Opening a chapter still loads pages from MangaDex. Saving chapter images for offline reading is version 1.1, not the MVP.
 
 Why:
 
@@ -292,6 +285,8 @@ Why:
 
 ## 4. Version 1.1
 
+Version 1.1 starts with chapter downloads. MangaDex login and sync stay in §5. Sync runs only when the user is logged in and explicitly chooses it.
+
 ### Offline Chapter Downloads
 
 Include individual chapter download, storage use, deletion, and failure recovery.
@@ -383,12 +378,15 @@ Why not MVP:
 
 ### MangaDex Account and Synchronization
 
-Includes login, followed titles, read status, and cross-device synchronization.
+Later than version 1.1. Includes login, followed titles, and read status.
+
+Sync runs only when the user is logged in to MangaDex and explicitly chooses it. The user chooses the direction: MangaDex library onto the device, device library onto MangaDex, or both. Login alone does not sync.
 
 Why later:
 
 - Authentication and conflict resolution add substantial complexity
-- Local state proves the workflow first
+- The phone-owned shelf and progress prove the workflow first
+- Version 1.1 starts with chapter downloads, not account sync
 
 ### Third-Party Tracking
 
@@ -466,6 +464,8 @@ Why later:
 - Multiple reader modes
 - Tablet-specific layouts
 - Subscriptions or monetization
+- App Store submission
+- Sideload publishing (AltStore or otherwise)
 
 ## 7. Delivery Order
 
@@ -493,24 +493,24 @@ This order prioritizes a functioning reader before investment in an elaborate Ho
 
 ## 8. MVP Success Criteria
 
-The MVP is successful when a new user can:
+The MVP is successful when the app does this on the developer's iPhone, with no account:
 
-- Find a title without an account
+- Find a title
 - Open an available chapter
 - Complete a reading session
 - Return to the same title and resume
 - Save at least one manga locally
 - Understand and recover from ordinary network failures
 
-### Primary Product Metric
+A later sideload build can be judged the same way by someone else. There is no audience-size target for the MVP.
 
-Percentage of users who open a manga detail and begin a chapter.
+### Later signals
 
-### Supporting Metrics
+Once other people use a build, these are worth watching. They are not MVP requirements and do not imply an analytics system now.
 
-- Reader completion rate
+- Reader completion
 - Continue Reading usage
-- Titles saved per active user
+- Titles saved per person
 - Reader and API failure rate
 
 ## 9. Key Assumptions
@@ -519,10 +519,12 @@ Percentage of users who open a manga detail and begin a chapter.
 - Minimum deployment target is **iOS 18**.
 - MangaDex is the only catalog and chapter provider.
 - MangaDex traffic obeys ADR-001 §9 (production host, User-Agent, rate limits, collection caps).
-- The app is online-first.
+- The phone owns the library and reading progress. Chapter pages load from MangaDex until version 1.1 downloads.
 - Library and progress are stored locally.
 - Vertical scrolling is acceptable as the first reader mode.
-- One preferred language is selected by default.
+- Preferred title and chapter language is English, until preferences exist.
+- Default content rating is `safe` and `suggestive` only, until preferences exist.
+- The first build runs on the developer's iPhone. App Store submission is out of scope. Sideload distribution is later and is not part of current work.
 - The app does not host or redistribute manga content.
 - The product prioritizes reading reliability over visual or feature completeness.
 - Manga Detail is a single title page; chapter list belongs on that screen (may ship in a later slice than metadata).
