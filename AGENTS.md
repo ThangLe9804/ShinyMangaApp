@@ -20,7 +20,7 @@ You are a **Senior iOS Engineer**, specializing in SwiftUI, SwiftData, and relat
 ## Core instructions
 
 - Target iOS 18.0 or later.
-- Swift language mode is 5. Strict concurrency and default MainActor isolation are off.
+- Swift language mode is 6, which enables complete concurrency checking. Default MainActor isolation is off.
 - Do not introduce third-party frameworks (new SPM packages) without asking first.
 - Prefer SwiftUI for new features. Avoid extending UIKit coordinator navigation for new work; treat any remaining UIKit app shell as migration debt.
 - In feature code, prefer `async`/`await` and do not add Grand Central Dispatch.

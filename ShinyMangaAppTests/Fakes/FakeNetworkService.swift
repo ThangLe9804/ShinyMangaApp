@@ -30,9 +30,10 @@ final class FakeNetworkService: NetworkServiceProtocol, Sendable {
         state.withLock { $0.requests }
     }
 
-    func request<T: Decodable, E: APIEndpoint>(_ endpoint: E) async throws -> T {
+    func request<T: Decodable & Sendable, E: APIEndpoint>(_ endpoint: E) async throws -> T {
+        let urlRequest = try endpoint.asURLRequest()
         let data = try state.withLock { state -> Data in
-            state.requests.append(try endpoint.asURLRequest())
+            state.requests.append(urlRequest)
             guard state.results.isEmpty == false else {
                 throw MangaDexError.unknown(debugDetail: "FakeNetworkService has no queued response")
             }

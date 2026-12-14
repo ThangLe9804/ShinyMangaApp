@@ -10,7 +10,7 @@ import Foundation
 
 /// Alamofire-backed `NetworkServiceProtocol` implementation.
 final class AlamofireNetworkService: NetworkServiceProtocol, Sendable {
-    func request<T, E>(_ endpoint: E) async throws -> T where T: Decodable, E: APIEndpoint {
+    func request<T, E>(_ endpoint: E) async throws -> T where T: Decodable & Sendable, E: APIEndpoint {
         do {
             let urlRequest = try endpoint.asURLRequest()
             return try await AF.request(urlRequest)

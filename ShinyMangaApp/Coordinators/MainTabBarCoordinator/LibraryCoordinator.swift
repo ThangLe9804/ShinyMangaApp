@@ -8,7 +8,8 @@
 import SwiftUI
 import UIKit
 
-final class LibraryCoordinator: Coordinator {
+@MainActor
+final class LibraryCoordinator: @MainActor Coordinator {
     var childCoordinators: [Coordinator] = []
     var navigationController: UINavigationController
 

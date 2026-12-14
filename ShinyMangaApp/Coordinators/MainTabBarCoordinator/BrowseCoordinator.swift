@@ -8,7 +8,8 @@
 import UIKit
 import SwiftUI
 
-final class BrowseCoordinator: Coordinator {
+@MainActor
+final class BrowseCoordinator: @MainActor Coordinator {
     var childCoordinators: [Coordinator] = []
     var navigationController: UINavigationController
 
