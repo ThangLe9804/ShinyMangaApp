@@ -7,6 +7,7 @@
 
 import UIKit
 
+@MainActor
 final class MainCoordinator {
     var childCoordinators: [Coordinator] = []
     var tabBarController: UITabBarController

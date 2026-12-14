@@ -8,7 +8,8 @@
 import UIKit
 import SwiftUI
 
-final class FeedCoordinator: Coordinator {
+@MainActor
+final class FeedCoordinator: @MainActor Coordinator {
     var childCoordinators: [Coordinator] = []
     var navigationController: UINavigationController
 
