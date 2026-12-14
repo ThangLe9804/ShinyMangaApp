@@ -43,5 +43,5 @@ Adjust the simulator name/OS if your local Xcode does not include that runtime.
 
 ## Notes
 
-- Deployment target remains iOS 18; CI runs on an iOS 26.5 simulator (no iOS 18 runtime on `macos-26`).
+- Deployment target is iOS 26. CI runs on an iOS 26.5 simulator, the runtime available on `macos-26`.
 - Do not hit MangaDex from CI; unit tests use fakes/fixtures.

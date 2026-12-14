@@ -516,7 +516,7 @@ Once other people use a build, these are worth watching. They are not MVP requir
 ## 9. Key Assumptions
 
 - iOS is the only initial platform.
-- Minimum deployment target is **iOS 18**.
+- Minimum deployment target is **iOS 26**.
 - MangaDex is the only catalog and chapter provider.
 - MangaDex traffic obeys ADR-001 §9 (production host, User-Agent, rate limits, collection caps).
 - The phone owns the library and reading progress. Chapter pages load from MangaDex until version 1.1 downloads.
