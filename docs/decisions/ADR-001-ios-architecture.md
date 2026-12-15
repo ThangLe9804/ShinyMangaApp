@@ -60,7 +60,7 @@ Rationale: Observation is the current recommended path and simpler for new learn
 
 - Minimum deployment target is **iOS 26**. A build with that minimum still installs on later releases.
 - The floor stays iOS 26. A minimum of iOS 27 would drop phones that remain on iOS 26.
-- iPhone XR, XS, and XS Max stay on iOS 18 and cannot install the app. That matches the product scope: the first build runs on the developer's iPhone, App Store submission is out of scope, and there is no audience-size target. CI runs on an iOS 26.5 simulator, the runtime available on `macos-26`, so an iOS 18 floor was not something this pipeline could verify.
+- iPhone XR, XS, and XS Max stay on iOS 18 and cannot install the app. That matches the product scope: the first build runs on the developer's iPhone, App Store submission is out of scope, and there is no audience-size target. CI runs on an iOS 27.2 simulator, the runtime available on the `xcode-27` image, so an iOS 18 floor was not something this pipeline could verify.
 - Shell UI can adopt iOS 26 tab, toolbar, and scroll-edge APIs without an iOS 18 fallback. Adopting those APIs is a separate change.
 - Liquid Glass on system tabs, navigation bars, sheets, and toolbars comes from the iOS 26 SDK when the phone is running iOS 26 or later. The deployment target does not switch that on.
 
