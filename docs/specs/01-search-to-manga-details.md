@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted for implementation (amended 2026-08-05: iOS 18, Home launch, list row = cover+title, Detail screen IA = meta now / chapters same screen later).
+Accepted for implementation (amended 2026-08-05: iOS 18, Home launch, list row = cover+title, Detail screen IA = meta now / chapters same screen later; amended 2026-12-14: deployment floor iOS 26).
 
 ## Objective
 
@@ -35,7 +35,7 @@ Correct these before coding if wrong:
 5. **No chapter list and no reader in this slice.** Chapters will be added later **on the same Detail screen** (below metadata), not as a separate pushed screen.
 6. Draft Figma Home/Chapters screens are **inspiration only**; Search has no Figma — use native SwiftUI + UI contract. Figma’s combined title+chapters layout is the intended end-state IA for Detail.
 7. Existing Alamofire + `NetworkServiceProtocol` draft is reused; views never decode raw MangaDex DTOs.
-8. Deployment floor is **iOS 18+** (project/app targets aligned; no iOS 26-only APIs required).
+8. Deployment floor is **iOS 26+** (project/app targets aligned; no iOS 26-only APIs required).
 9. Search runs **on submit only** (not while typing).
 10. Search results support **pagination** (load more via `limit` / `offset`).
 11. Detail is pushed **only from Search’s `NavigationStack`** in this slice (Detail remains a reusable feature for later tabs).
@@ -335,7 +335,7 @@ Follow `docs/ui-contract.md` for color, type, spacing, and native controls.
 | — | Search row | **Cover + title only** (`includes[]=cover_art`); list cover prefers `.256.jpg` |
 | — | Detail payload | Navigate by **id**; Detail loads `GET /manga/{id}` |
 | — | Chapters IA | **Same Detail screen** as title info; chapters **not** in slice 01 (phased option B) |
-| — | Deployment | **iOS 18** |
+| — | Deployment | **iOS 26** |
 
 ## After this slice ships
 

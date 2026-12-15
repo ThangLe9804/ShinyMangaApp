@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (amended 2026-08-02: MangaDex API client compliance; amended 2026-08-05: iOS 18 deployment floor, Detail screen IA; amended 2026-12-09: phone-owned library, pages still online until 1.1 downloads)
+Accepted (amended 2026-08-02: MangaDex API client compliance; amended 2026-08-05: iOS 18 deployment floor, Detail screen IA; amended 2026-12-09: phone-owned library, pages still online until 1.1 downloads; amended 2026-12-14: iOS 26 deployment floor)
 
 ## Date
 
@@ -54,7 +54,17 @@ Rationale: the primary learning goal is SwiftUI (navigation, state, lists, async
 - Screen state lives in `@Observable` types owned by views (or injected via environment for shared services).
 - Avoid introducing Combine-heavy `ObservableObject` / `@Published` as the default for new code unless bridging a library that requires it.
 
-Rationale: iOS 18+ is the floor; Observation is the current recommended path and simpler for new learners than dual Combine/Observation mental models.
+Rationale: Observation is the current recommended path and simpler for new learners than dual Combine/Observation mental models.
+
+### 2a. Deployment floor
+
+- Minimum deployment target is **iOS 26**. A build with that minimum still installs on later releases.
+- The floor stays iOS 26. A minimum of iOS 27 would drop phones that remain on iOS 26.
+- iPhone XR, XS, and XS Max stay on iOS 18 and cannot install the app. That matches the product scope: the first build runs on the developer's iPhone, App Store submission is out of scope, and there is no audience-size target. CI runs on an iOS 26.5 simulator, the runtime available on `macos-26`, so an iOS 18 floor was not something this pipeline could verify.
+- Shell UI can adopt iOS 26 tab, toolbar, and scroll-edge APIs without an iOS 18 fallback. Adopting those APIs is a separate change.
+- Liquid Glass on system tabs, navigation bars, sheets, and toolbars comes from the iOS 26 SDK when the phone is running iOS 26 or later. The deployment target does not switch that on.
+
+Rationale: the previous floor was iOS 18 because Observation was available. Observation remains the state model. The move to iOS 26 is so later shell UI has one path, on a product that does not need to keep iOS 18 devices.
 
 ### 3. Networking: keep Alamofire behind a protocol
 
@@ -178,8 +188,6 @@ Additional per-endpoint quotas exist (writes, auth, `GET /at-home/server/{id}`, 
 - VIPER / TCA / full coordinator frameworks for MVP
 - Defaulting to `api.mangadex.dev` or omitting `User-Agent`
 - Image/API reverse-proxy backend for the native MVP
-
-
 
 ## Alternatives Considered
 
