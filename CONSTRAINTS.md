@@ -1,6 +1,6 @@
 # Constraints
 
-Last reviewed: 2026-12-10
+Last reviewed: 2026-12-15
 
 Sessions read this file before writing code. Do not weaken it to make a change pass. Tightening a number can land with the change that earned it. Loosening a number, skipping a check, or adding an exception needs an explicit approval.
 
@@ -22,7 +22,7 @@ The floor is a diff review. It does not need a new tool, and it has to finish in
 
 | Dimension | Rule | Checked by | Runs at |
 |-----------|------|------------|---------|
-| Unit tests | `ShinyMangaAppTests` passes | `xcodebuild test -workspace ShinyMangaApp.xcworkspace -scheme ShinyMangaAppTests -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.5' CODE_SIGNING_ALLOWED=NO` | CI |
+| Unit tests | `ShinyMangaAppTests` passes | `xcodebuild test -workspace ShinyMangaApp.xcworkspace -scheme ShinyMangaAppTests -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' CODE_SIGNING_ALLOWED=NO` | CI |
 
 The command is the one in `docs/ci.md`. A session does not re-run it before handing work back. It does not fit in 90 seconds.
 
