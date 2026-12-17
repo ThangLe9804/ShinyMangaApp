@@ -10,16 +10,16 @@ import UIKit
 
 @MainActor
 final class LibraryCoordinator: @MainActor Coordinator {
-    var childCoordinators: [Coordinator] = []
-    var navigationController: UINavigationController
+  var childCoordinators: [Coordinator] = []
+  var navigationController: UINavigationController
 
-    init(navigationController: UINavigationController) {
-        self.navigationController = navigationController
-    }
+  init(navigationController: UINavigationController) {
+    self.navigationController = navigationController
+  }
 
-    func start() {
-        let browseView = PlaceholderView(title: "library placeholder")
-        let browseHostingController = UIHostingController(rootView: browseView)
-        navigationController.pushViewController(browseHostingController, animated: true)
-    }
+  func start() {
+    let browseView = PlaceholderView(title: "library placeholder")
+    let browseHostingController = UIHostingController(rootView: browseView)
+    navigationController.pushViewController(browseHostingController, animated: true)
+  }
 }

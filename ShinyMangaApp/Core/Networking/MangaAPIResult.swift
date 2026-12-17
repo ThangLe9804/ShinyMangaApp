@@ -7,6 +7,6 @@ import Foundation
 
 /// OpenAPI response envelope `result`.
 enum MangaAPIResult: String, Codable, Sendable {
-    case ok
-    case error
+  case success = "ok"
+  case error
 }

@@ -7,10 +7,10 @@ import SwiftUI
 
 @main
 struct ShinyMangaApp: App {
-    var body: some Scene {
-        WindowGroup {
-            RootTabView()
-                .preferredColorScheme(.dark)
-        }
+  var body: some Scene {
+    WindowGroup {
+      RootTabView()
+        .preferredColorScheme(.dark)
     }
+  }
 }
