@@ -21,9 +21,9 @@ Pull request #1 merged on 2026-08-05T02:04:55Z, before version `45545954` create
 Ruleset `20470695` (Protect main) is the gate for the default branch.
 
 - A pull request is required.
-- `required_approving_review_count` is 0, so a green `unit-tests` check on a branch that is up to date with `main` is enough to merge.
+- `required_approving_review_count` is 0. A pull request needs green `lint` and `unit-tests` checks, and the branch must be up to date with `main`.
 - `require_extra_approval_for_unattributed_changes` is false. [GitHub’s ruleset docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) say this setting has no effect when the required approval count is 0. It adds one approval when Copilot opens an unattributed pull request and the configured count is already greater than 0.
-- `unit-tests` (`integration_id` 15368) is required, and the branch must be up to date with `main`.
+- `lint` and `unit-tests` are required GitHub Actions checks.
 - Merge and squash are allowed. Rebase is off, in the ruleset and in the repository settings.
 - Admin bypass stays `always` for repository admins (`actor_id` 5, `actor_type` RepositoryRole).
 

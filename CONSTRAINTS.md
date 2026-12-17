@@ -23,8 +23,11 @@ The floor is a diff review. It does not need a new tool, and it has to finish in
 | Dimension | Rule | Checked by | Runs at |
 |-----------|------|------------|---------|
 | Unit tests | `ShinyMangaAppTests` passes | `xcodebuild test -workspace ShinyMangaApp.xcworkspace -scheme ShinyMangaAppTests -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' CODE_SIGNING_ALLOWED=NO` | CI |
+| Lint | Both lint commands exit 0. Warnings fail. The rule list is `docs/specs/lint.md`. | `xcrun swift-format lint --strict --recursive` on the three Swift roots, then `swiftlint lint --strict` | Hand-back, and the CI `lint` job. `unit-tests` needs that job |
 
 The command is the one in `docs/ci.md`. A session does not re-run it before handing work back. It does not fit in 90 seconds.
+
+The hand-back commands have to finish inside the existing 90-second budget once `swiftlint` is already on `PATH`. Downloading it is not part of that budget.
 
 ## Warn until the command has passed once
 
