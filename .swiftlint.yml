@@ -1,0 +1,37 @@
+included:
+  - ShinyMangaApp
+  - ShinyMangaAppTests
+  - ShinyMangaAppUITests
+
+strict: true
+
+# Xcode 27.2 swift-format inserts these commas. Require them so the two tools agree.
+trailing_comma:
+  mandatory_comma: true
+
+custom_rules:
+  no_dispatch_queue_in_features:
+    included: "ShinyMangaApp/Features/.*\\.swift"
+    name: "No DispatchQueue in features"
+    regex: "\\bDispatchQueue\\b"
+    match_kinds: identifier
+    message: "Feature code uses async/await and does not add Grand Central Dispatch."
+    severity: error
+  no_scroll_view_reader:
+    name: "No ScrollViewReader"
+    regex: "\\bScrollViewReader\\b"
+    match_kinds: identifier
+    message: "Use ScrollPosition and defaultScrollAnchor."
+    severity: error
+  no_fatal_error_stub:
+    name: "No fatalError or preconditionFailure"
+    regex: "\\b(fatalError|preconditionFailure)\\b"
+    match_kinds: identifier
+    message: "Unimplemented stubs are not allowed. A real use needs an exception row in CONSTRAINTS.md."
+    severity: error
+  no_swiftlint_disable:
+    name: "No swiftlint:disable"
+    regex: "swiftlint:disable"
+    match_kinds: comment
+    message: "Suppression comments are not allowed."
+    severity: error

@@ -7,8 +7,8 @@ import Foundation
 
 /// OpenAPI manga `publicationDemographic`.
 enum PublicationDemographic: String, Codable, Sendable {
-    case shounen
-    case shoujo
-    case josei
-    case seinen
+  case shounen
+  case shoujo
+  case josei
+  case seinen
 }

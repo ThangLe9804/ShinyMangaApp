@@ -92,7 +92,13 @@ You are a **Senior iOS Engineer**, specializing in SwiftUI, SwiftData, and relat
 
 ## PR instructions
 
-- If installed, make sure SwiftLint returns no warnings or errors before committing.
+Before handing work back, from the repo root, both commands must exit 0. SwiftLint 0.65.1 must be on `PATH`, installed from the portable zip in `docs/specs/lint.md`. There is no Xcode build phase for this.
+
+`xcrun swift-format lint --strict --recursive ShinyMangaApp ShinyMangaAppTests ShinyMangaAppUITests`
+
+`swiftlint lint --strict`
+
+If `swift-format lint` fails, run `xcrun swift-format format --in-place --recursive` on those three roots, then run the lint command again.
 
 ## Xcode MCP
 
