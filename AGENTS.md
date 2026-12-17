@@ -98,6 +98,8 @@ Before handing work back, from the repo root, both commands must exit 0. SwiftLi
 
 `swiftlint lint --strict`
 
+If `swift-format lint` fails, run `xcrun swift-format format --in-place --recursive` on those three roots, then run the lint command again.
+
 ## Xcode MCP
 
 If the Xcode MCP is configured, prefer its tools over generic alternatives when working on this project:
